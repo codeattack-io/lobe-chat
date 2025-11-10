@@ -7,7 +7,7 @@ permissions:
 
 on:
   schedule:
-    - cron: '0 */6 * * *' # every 6 hours
+    - cron: "0 1 */4 * *" # every 6 hours
   workflow_dispatch:
 
 jobs:
@@ -22,8 +22,8 @@ jobs:
       - name: Clean issue notice
         uses: actions-cool/issues-helper@v3
         with:
-          actions: 'close-issues'
-          labels: '🚨 Sync Fail'
+          actions: "close-issues"
+          labels: "🚨 Sync Fail"
 
       - name: Sync upstream changes
         id: sync
@@ -39,9 +39,9 @@ jobs:
         if: failure()
         uses: actions-cool/issues-helper@v3
         with:
-          actions: 'create-issue'
-          title: '🚨 同步失败 | Sync Fail'
-          labels: '🚨 Sync Fail'
+          actions: "create-issue"
+          title: "🚨 同步失败 | Sync Fail"
+          labels: "🚨 Sync Fail"
           body: |
             Due to a change in the workflow file of the [LobeChat][lobechat] upstream repository, GitHub has automatically suspended the scheduled automatic update. You need to manually sync your fork. Please refer to the detailed [Tutorial][tutorial-en-US] for instructions.
 
